@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TO DO LIST</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+    <div class="todo-container" >
+<h1>TO DO LIST</h1>
+<div class="input area" placeholder="Enter the Task">
+<input id="input">
+<button onclick="add()">Add</button>
+</div>
+<ul id="list-container">
+    <li>Hello
+        <button onclick="deleteItem(event)">Delete</button>
+    </li>
+</ul>
+</div>
+<script>
+var ul=document.getElementById("list-container");
+var input=document.getElementById("input");
+function add(){
+    var listItem=document.createElement("li");
+    listItem.innerHTML=input.value + '<button onclick="deleteItem(event)">Delete </button>';
+        ul.append(listItem);
+}
+function deleteItem(event){
+    event.target.parentElement.remove();
+}
+</script>
+</body>
+</html>
